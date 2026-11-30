@@ -16,6 +16,10 @@ with open("recuerdos.txt", "r") as archivo:
     for linea in archivo:
         recuerdos.append(linea.strip())
 
+with open("implementaciones.txt", "r") as archivo:
+    for linea in archivo:
+        recuerdos.append(linea.strip())
+
 def obtener_hora():
     return datetime.now().strftime("%H:%M")
 
@@ -80,7 +84,7 @@ while True:
         print("Jarvis: oh... bueno, no es un color, pero lo recordaré igual :)")
 
     elif comando == "edad":
-        print("Jarvis:ya no son mas 5 minutos... ahora tengo un dia de vida. que rapido pasa el tiempo...")
+        print("Jarvis:ya no son mas 5 minutos... ahora tengo semanas. que rapido pasa el tiempo...")
 
     elif comando == "ostia":
         print("Jarvis: OSTIA TIOOOOOO")
@@ -124,6 +128,64 @@ while True:
         print("- olvidar todo → borra mis recuerdos :(")
         print("- ostia → OSTIA TIOOOOOO")
         print("- salir → cierra el programa")
+        print("- abrir [nombre de la app] → abre una aplicación")
+        print("- mi color favorito es [color] → guardo tu color favorito")
+        print("- calcular → hago operaciones matemáticas")
+
+    elif comando == "calcular":
+        print("Jarvis: NOOOOOOO, MATEMATICA NOOOO😔😔")
+
+        while True:
+            try:
+                num1 = float(input("Jarvis: decime el primer número: "))
+                break
+            except ValueError:
+                print("Jarvis: eso no parece un número😭")
+                print("Jarvis: intentemos de nuevo")
+
+        while True:
+            try:
+                num2 = float(input("Jarvis: decime el segundo número: "))
+                break
+            except ValueError:
+                print("Jarvis: eso no parece un número😭😭")
+                print("Jarvis: intentemos de nuevo")
+
+        operacion = input(
+            "Jarvis: qué operación querés hacer? (+ - * /): "
+        )
+
+        if operacion == "+":
+            print(f"Jarvis: el resultado es {num1 + num2}")
+        elif operacion == "-":
+            print(f"Jarvis: el resultado es {num1 - num2}")
+        elif operacion == "*":
+            print(f"Jarvis: el resultado es {num1 * num2}")
+        elif operacion == "/":
+            if num2 == 0:
+                print("Jarvis: flaco, no podés dividir por 0😭")
+            else:
+                print(f"Jarvis: el resultado es {num1 / num2}")
+        else:
+            print("Jarvis: eh???? eso no es una operación😔")
+
+    elif comando == "anotar":
+        texto = input(
+            "Jarvis: qué querés que anote?: "
+        )
+
+        with open("notas.txt", "a") as archivo:
+            archivo.write(texto + "\n")
+
+        print("Jarvis: anotadoo")
 
     else:
-        print("Jarvis: ehh?? ravioles :D")
+        print("Jarvis: no entendi una ostia lo q dijiste xq no esta en mis comandos :(. PERO PODES SUGERIRME COSAS PARA IMPLEMENTAR.")
+        texto = input(
+            "Jarvis: qué me sugeris?: "
+        )
+
+        with open("implementaciones.txt", "a") as archivo:
+            archivo.write(texto + "\n")
+
+        print("Jarvis: ok, lo anoté. gracias por la sugerencia :)")
