@@ -3,13 +3,22 @@ print("pequeño jarvis, ahora probando cositas mas dificiles ohsiohsi")
 from datetime import datetime
 import os
 
+import webbrowser
+from urllib.parse import quote_plus
+
+import subprocess
+
 memoria = {}
 recuerdos = []
 
 apps = {
-    "calculadora": "calc",
-    "bloc": "notepad",
-    "paint": "mspaint",
+    "firefox": ["firefox"],
+    "chrome": ["google-chrome"],
+    "spotify": ["flatpak", "run", "com.spotify.Client"],
+    "calculadora": ["kcalc"],
+    "archivos": ["dolphin"],
+    "terminal": ["konsole"],
+    "camara": ["kamoso"]
 }
 
 with open("recuerdos.txt", "r") as archivo:
@@ -54,6 +63,39 @@ while True:
             for recuerdo in recuerdos:
                 print("-", recuerdo)
 
+    elif comando.startswith("buscar en spotify "):
+
+        cancion = comando.replace("buscar en spotify ", "", 1).strip()
+
+        if cancion:
+            enlace = "spotify:search:" + quote_plus(cancion)
+
+            subprocess.Popen(
+                ["xdg-open", enlace],
+                stdin=subprocess.DEVNULL,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                start_new_session=True
+            )
+
+            print(f"Jarvis: buscando {cancion} en Spotify 🎵")
+
+        else:
+            print("Jarvis: pero decime qué canción querés 😭")
+
+    elif comando.startswith("buscar "):
+        busqueda = comando.replace("buscar ", "", 1)
+
+        if busqueda:
+            url = "https://www.google.com/search?q=" + quote_plus(busqueda)
+
+            webbrowser.open(url)
+
+            print(f"Jarvis: buscando {busqueda} :)")
+
+        else:
+            print("Jarvis: pero qué querés que busque? 😭")
+
 
     elif comando == "que boludo":
         print("Jarvis: ey no me digas boludo, soy un pequeño bot :(")
@@ -69,10 +111,7 @@ while True:
         break
 
     elif comando.startswith("mi color favorito es "):
-        color = comando.replace(
-    "mi color favorito es ",
-    ""
-)
+        color = comando.replace("mi color favorito es ", "", 1)
         memoria["color"] = color
         print("Jarvis: lo recordaré")
         print(memoria)
@@ -90,19 +129,31 @@ while True:
         print("Jarvis: OSTIA TIOOOOOO")
 
     elif comando.startswith("abrir "):
-
-        app = comando.replace("abrir ", "")
+        app = comando.replace("abrir ", "", 1)
 
         if app in apps:
-            os.system(f"start {apps[app]}")
-            print(f"Jarvis: abriendo {app}...")
+            try:
+                subprocess.Popen(
+                    apps[app],
+                    stdin=subprocess.DEVNULL,
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL,
+                    start_new_session=True
+                )
+
+                print(f"Jarvis: abriendo {app} :)")
+
+            except FileNotFoundError:
+                print("Jarvis: no encuentro esa aplicación :(")
+
         else:
-            print("Jarvis: no conozco esa aplicación :(")
+            print("Jarvis: todavía no conozco esa aplicación")
 
     elif comando == "borrar recuerdos":
         print("Jarvis: NOOOOO MIS RECUERDOSSS :(")
         recuerdos.clear()
-        open("recuerdos.txt", "w")
+        with open("recuerdos.txt", "w"):
+            pass
     
     elif comando.startswith("olvidar "):
         recuerdo_a_borrar = comando.replace("olvidar ", "")
