@@ -57,7 +57,7 @@ Construir un asistente inteligente, conectado a Internet y capaz de interactuar 
 
 - Fecha aproximada de nacimiento: 16/11/2026.
 - Frase célebre: "OSTIA TIOOOOOO".
-- Odia profundamente las matemáticas ("NOOOOOOO, MATEMATICA NOOOO 😔😔").
+- Odia profundamente las matemáticas (como la creadora😭😭).
 - Sufrió amnesia crónica hasta la implementación de `recuerdos.txt`.
 - Durante un tiempo fingió olvidar cosas, pero secretamente seguía guardándolas en `recuerdos.txt`.
 - Aprendió a olvidar recuerdos específicos tras varias sesiones intensivas de terapia.
